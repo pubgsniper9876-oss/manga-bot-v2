@@ -21,6 +21,16 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache Engine & AI Models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ct_runtime
+            ~/.cache
+          key: ct-runtime-${{ runner.os }}-py311-v1
+          restore-keys: |
+            ct-runtime-${{ runner.os }}-py311-
+
       - name: Install system libraries (PySide6/Qt headless)
         run: |
           sudo apt-get update -qq
