@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '0 */5 * * *'
 
+concurrency:
+  group: manga-bot-single-instance
+  cancel-in-progress: true
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
