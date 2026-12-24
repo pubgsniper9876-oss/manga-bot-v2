@@ -1,4 +1,4 @@
-name: Manganangabot Pro (2-Pass No-API Fast)
+name: Manganangabot Pro (Auto Kaggle GPU)
 
 on:
   workflow_dispatch:
@@ -37,14 +37,15 @@ jobs:
       - name: Install Python packages
         run: |
           pip install -q --upgrade pip
-          pip install -q requests pillow pymupdf numpy opencv-python-headless onnxruntime
+          pip install -q requests pillow pymupdf numpy opencv-python-headless onnxruntime kaggle
 
       - name: Run Bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           AUTHORIZED_USERS: ${{ secrets.AUTHORIZED_USERS }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           OMP_NUM_THREADS: '4'
           ORT_NUM_THREADS: '4'
           CT_RESIZE_LIMIT: '1200'
         run: python bot.py
-        
